@@ -4,14 +4,29 @@ categories: all, almusal, tanghalian, hapunan, meryenda
 type: all, dessert, soup-based, fried, with vegetables
 ---
 # Dish #1  
-* Name of the dish  
-* Approx Cost
+* name
+* category
+* estimatedCost
+* ingredientsCount
 ---
 # Dish #2  
-* Name of the dish  
-* Approx Cost
+* name
+* category
+* estimatedCost
+* ingredientsCount
 --- 
-> when the user click the dish
+> give the user categories
+1. almusal
+2. hapunan at tanghalian
+3. instant meals 
+> when the user clicks one of the given categories 
 <br> give them options
-* show the full ingredients??
-* pick your ingredients [ game ]
+
+1. show the full ingredients
+2. budget your ingredients [ game ]
+---
+1. show the full ingredients
+* has alr a layout
+---
+2. budget your ingredients [ game ]
+* still thinking about it

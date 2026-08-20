@@ -89,7 +89,7 @@ main {
   margin: 0 auto;
 }
 
-.dish-adobo {
+.dish {
   background: #fff;
   border-radius: 12px;
   padding: 16px;
@@ -97,7 +97,7 @@ main {
 
 }
 
-.adobo-image {
+.dish img {
   width: 100%;
   height: 220px;
   object-fit: cover;
