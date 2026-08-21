@@ -1,45 +1,96 @@
 const dishes = [
   {
-    id: 1, 
-    name: "Adobo",
-    category: "linner",
+    id: "dish-1",
+    name: "Chicken Adobo",
+    image: "chicken-adobo.png",
+    category: "Hapunan at Tanghalian",
+    subCategory: "Adobo",
     estimatedCost: 189.00,
     ingredientsCount: 8
-
   },
   {
-    id: 2,
+    id: "dish-2",
+    name: "Pork Adobo",
+    image: "pork-adobo.png",
+    category: "Hapunan at Tanghalian",
+    subCategory: "Adobo",
+    estimatedCost: 189.00,
+    ingredientsCount: 8
+  },
+  {
+    id: "dish-3",
     name: "Champorado",
-    category: "breakfast",
+    image: "champorado.png",
+    category: "Almusal",
+    subCategory: "Rice porridge",
     estimatedCost: 189.00,
     ingredientsCount: 5
   },
   {
-    id: 3,
-    name: "Bistek Tagalog",
-    category: "linner",
+    id: "dish-4",
+    name: "Chicksilog",
+    image: "chicksilog.png",
+    category: "Almusal",
+    subCategory: "Silog",
     estimatedCost: 189.00,
     ingredientsCount: 6
   },
   {
-    id: 4,
+    id: "dish-5",
+    name: "Bistek Tagalog",
+    image: "bistek-tagalog.png",
+    category: "Hapunan at Tanghalian",
+    subCategory: "Beef",
+    estimatedCost: 189.00,
+    ingredientsCount: 6
+  },
+  {
+    id: "dish-6",
+    name: "Kopiko Blanca",
+    image: "blanca.png",
+    category: "Instant",
+    subCategory: "Drinks",
+    estimatedCost: 189.00,
+    ingredientsCount: 1
+  },
+  {
+    id: "dish-7",
     name: "Pancit Canton",
-    category: "instant",
+    image: "pancit-canton.png",
+    category: "Instant",
+    subCategory: "Noodles",
+    estimatedCost: 189.00,
+    ingredientsCount: 1
+  },
+  {
+    id: "dish-8",
+    name: "Century Tuna",
+    image: "century.png",
+    category: "Instant",
+    subCategory: "Canned food",
     estimatedCost: 189.00,
     ingredientsCount: 1
   }
 ];
 
-const dishList = dish.map((dishes) => {
+const dishList = dishes.map((dish) => {
   return `
-    <div class="dish">
-      <img src="assets/${dishes.name.toLowerCase()}.png" alt="${dishes.name}">
-      <p>${dishes.name}</p>
-      <p>Category: ${dishes.category}</p>
-      <p>Approximate price: ₱${dishes.estimatedCost.toFixed(2)}</p>
+    <div class="dish" id="${dish.id}">
+      <img src="assets/${dish.image}" alt="${dish.name}">
+      <p>${dish.name}</p>
+      <p>Sub-category: ${dish.subCategory}</p>
+      <p>Category: ${dish.category}</p>
+      <p>Approximate price: ₱${dish.estimatedCost.toFixed(2)}</p>
+      <p>Number of ingredients: ${dish.ingredientsCount}</p>
     </div> 
   `;
 });
 
-const dishlistContainer = document.getElementById('dish-list');
-dishlistContainer.innerHTML = dishList.join('');
+/*
+console.log(dishList);
+*/
+const dishListContainer = document.getElementById('dish-list');
+dishListContainer.innerHTML = dishList.join('');
+/*
+console.log(dishListContainer);
+*/
