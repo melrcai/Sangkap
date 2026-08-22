@@ -94,3 +94,28 @@ dishListContainer.innerHTML = dishList.join('');
 /*
 console.log(dishListContainer);
 */
+
+/*filter then pass it on the eventlisterner*/ 
+
+const breakFastToggle= document.getElementById('breakfast-toggle');
+
+
+  
+breakFastToggle.addEventListener("click", () => {
+  const almusalDish = dishes.filter(almusal => almusal.category === "Almusal");
+  dishListContainer.innerHTML = almusalDish.map((dish) => {
+    return `
+      <div class="dish" id="${dish.id}">
+        <img src="assets/${dish.image}" alt="${dish.name}">
+        <p>${dish.name}</p>
+        <p>Sub-category: ${dish.subCategory}</p>
+        <p>Category: ${dish.category}</p>
+        <p>Approximate price: ₱${dish.estimatedCost.toFixed(2)}</p>
+        <p>Number of ingredients: ${dish.ingredientsCount}</p>
+      </div> 
+    `;
+  }).join('');
+});
+
+console.log(dishListContainer);
+
