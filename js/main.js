@@ -48,8 +48,8 @@ const dishes = [
     id: "dish-6",
     name: "Kopiko Blanca",
     image: "blanca.png",
-    category: "Instant Meals",
-    subCategory: "Coffee",
+    category: "Almusal",
+    subCategory: "Drinks",
     estimatedCost: 189,
     ingredientsCount: 1
   },
@@ -86,8 +86,8 @@ function renderDishes(dish) {
       <div class="dish" id="${dish.id}">
         <img src="assets/${dish.image}" alt="${dish.name}">
         <p>${dish.name}</p>
-        <p>Sub-category: ${dish.subCategory}</p>
         <p>Category: ${dish.category}</p>
+        <p>Sub-category: ${dish.subCategory}</p>
         <p>Approximate price: ₱${dish.estimatedCost.toFixed(2)}</p>
         <p>Number of ingredients: ${dish.ingredientsCount}</p>
       </div> 
