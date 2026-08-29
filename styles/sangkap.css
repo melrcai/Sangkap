@@ -2,7 +2,7 @@
 :root {
   --primary-color: #EA4335;
   --secondary-color: #FBBC05;
-  --accent-color: #34A853;
+  --accent-color: #25763b;
   --background-color: #FFF8F0;
   --text-color: #202124;
   --muted-color: #5f6368;
@@ -41,7 +41,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  border: green 1px solid; 
+  /*border: green 1px solid; */
 }
 
 body {
@@ -132,6 +132,20 @@ body {
 .toggle-container button svg {
   width: 16px;
   height: 16px;
+}
+
+#breakfast-toggle:hover svg,
+#lunch-toggle:hover svg,
+#instant-toggle:hover svg {
+  fill: var(--primary-color);
+}
+
+#cart-toggle svg {
+  fill: white;
+}
+
+#cart-toggle:hover svg {
+  fill: var(--accent-color);
 }
 
 #cart-toggle {

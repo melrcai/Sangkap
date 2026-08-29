@@ -122,4 +122,8 @@ instantToggle.addEventListener("click", () => {
   filterDishes("Instant Meals");
 })
 
-
+cartToggle.addEventListener("click", () => {
+  dishListContainer.innerHTML = `
+    <h2>Cart for added dishes</h2> 
+  `;
+});
