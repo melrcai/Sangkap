@@ -27,20 +27,43 @@
           <span>Home</span> 
         </button>
 
-        <button id="breakfast-toggle" aria-label="Breakfast">
-          <span>Almusal</span> 
-          <svg aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
-        </button>
+        <div class="dropdown-wrapper">
+          <button id="breakfast-toggle" aria-label="Breakfast">
+            <span>Almusal</span> 
+            <svg aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+          </button>
+          <div class="dropdown-menu" id="breakfast-dropdown">
+            <button>Silog</button>
+            <button>Rice Porridge</button>
+            <button>Drinks</button>
+          </div>
+        </div>
 
-        <button id="lunch-toggle" aria-label="Lunch">
-          <span>Hapunan at Tanghalian</span> 
-          <svg aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
-        </button>
+        <div class="dropdown-wrapper">
+          <button id="lunch-toggle" aria-label="Lunch">
+            <span>Hapunan at Tanghalian</span> 
+            <svg aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+          </button>
+          <div class="dropdown-menu" id="lunch-dropdown">
+            <button>Pork</button>
+            <button>Beef</button>
+            <button>Chicken</button>
+            <button>Fish</button>
+            <button>Vegetables</button>
+            <button>Soups</button>
+          </div>
+        </div>
 
-        <button id="instant-toggle" aria-label="Instant">
-          <span>Instant Meals</span> 
-          <svg aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
-        </button>
+        <div class="dropdown-wrapper">
+          <button id="instant-toggle" aria-label="Instant">
+            <span>Instant Meals</span> 
+            <svg aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+          </button>
+          <div class="dropdown-menu" id="instant-dropdown">
+            <button>Noodles</button>
+            <button>Canned Food</button>
+          </div>
+        </div>
 
         <button id="cart-toggle" aria-label="Cart">
           <span>Cart</span>
