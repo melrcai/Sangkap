@@ -22,7 +22,7 @@ const dishes = [
     name: "Champorado",
     image: "champorado.png",
     category: "Almusal",
-    subCategory: "Rice porridge",
+    subCategory: "Rice Porridge",
     estimatedCost: 189,
     ingredientsCount: 5
   },
@@ -67,19 +67,39 @@ const dishes = [
     name: "Century Tuna",
     image: "century.png",
     category: "Instant Meals",
-    subCategory: "Canned food",
+    subCategory: "Canned",
     estimatedCost: 189,
     ingredientsCount: 1
   }
 ];
 
 const dishListContainer = document.getElementById('dish-list');
+const toggleDropdown = document.querySelector('.breakfast-dropdown');
 
 const homeToggle = document.getElementById('home-toggle');
 const breakFastToggle = document.getElementById('breakfast-toggle');
 const lunchToggle = document.getElementById('lunch-toggle');
 const instantToggle = document.getElementById('instant-toggle');
 const cartToggle = document.getElementById('cart-toggle');
+
+const breakfastDropdown = document.getElementById('breakfast-dropdown');
+
+// Sub-Categories - Almusal
+const silogToggle = document.getElementById('silog-toggle');
+const ricePorridgeToggle = document.getElementById('rice-porridge-toggle');
+const drinksToggle = document.getElementById('drinks-toggle');
+
+// Sub-Categories - Hapunan at Tanghalian  
+const porkToggle = document.getElementById('pork-toggle');
+const beefToggle = document.getElementById('beef-toggle');
+const chickenToggle = document.getElementById('chicken-toggle');
+const fishToggle = document.getElementById('fish-toggle');
+const vegetablesToggle = document.getElementById('vegetables-toggle');
+const soupsToggle = document.getElementById('soups-toggle');
+
+// Sub-Categories - Instant Meals
+const noodlesToggle = document.getElementById('noodles-toggle');
+const cannedToggle = document.getElementById('canned-food-toggle');
 
 function renderDishes(dish) {
     return `
@@ -100,7 +120,23 @@ const dishList = dishes.map((dish) => {
   dishListContainer.innerHTML = dishList.join('');
 
 function filterDishes(category) {
+  //console.log("‼️filterDishes function was called with category:", category);
+  
   const categoryDish = dishes.filter(currentDish => currentDish.category === category);
+  console.table(categoryDish);
+  
+  dishListContainer.innerHTML = categoryDish.map((dish) => {
+    return renderDishes(dish);
+  }).join('');
+}
+
+
+function filterSubDishes(subCategory) {
+  const categoryDish = dishes.filter(currentDish => currentDish.subCategory === subCategory);
+  if (categoryDish.length === 0) {
+    dishListContainer.innerHTML = `<p>No dishes found for sub-category: ${subCategory}</p>`;
+    return;
+  }
   dishListContainer.innerHTML = categoryDish.map((dish) => {
   return renderDishes(dish);
   }).join('');
@@ -110,18 +146,70 @@ homeToggle.addEventListener("click", () => {
   dishListContainer.innerHTML = dishList.join('');
 });
 
+// ! 1. Main Category Listener - Almusal
 breakFastToggle.addEventListener("click", () => {
   filterDishes("Almusal");
 });
 
+// * 2. Sub-Category Listeners  
+silogToggle.addEventListener("click", () => { 
+  //console.log("‼️ Silog button clicked!");
+  filterSubDishes("Silog");
+});
+
+ricePorridgeToggle.addEventListener("click", () => {
+  filterSubDishes("Rice Porridge");
+});
+
+drinksToggle.addEventListener("click", () => { 
+  filterSubDishes("Drinks");
+});
+
+// ! 1. Main Category Listener - Hapunan at Tanghalian
 lunchToggle.addEventListener("click", () => {
   filterDishes("Hapunan at Tanghalian");
 })
 
+// * 2. Sub-Category Listeners  
+porkToggle.addEventListener("click", ()=> {
+  filterSubDishes("Pork")
+});
+
+beefToggle.addEventListener("click", ()=> {
+  filterSubDishes("Beef")
+});
+
+chickenToggle.addEventListener("click", ()=> {
+  filterSubDishes("Chicken")
+});
+
+fishToggle.addEventListener("click", ()=> {
+  filterSubDishes("Fish")
+});
+
+vegetablesToggle.addEventListener("click", ()=> {
+  filterSubDishes("Vegetables")
+});
+
+soupsToggle.addEventListener("click", ()=> {
+  filterSubDishes("Soups")
+});
+
+// ! 1. Main Category Listener - Instant Meals 
 instantToggle.addEventListener("click", () => {
   filterDishes("Instant Meals");
 })
 
+// * 2. Sub-Category Listeners  
+noodlesToggle.addEventListener("click", () => {
+  filterSubDishes("Noodles");
+});
+
+cannedToggle.addEventListener("click", () => {
+  filterSubDishes("Canned");
+});
+
+// Cart
 cartToggle.addEventListener("click", () => {
   dishListContainer.innerHTML = `
     <h2>Cart for added dishes</h2> 

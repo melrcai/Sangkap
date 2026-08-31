@@ -132,6 +132,7 @@ body {
 .toggle-container button svg {
   width: 16px;
   height: 16px;
+  fill: var(--muted-color);
 }
 
 #breakfast-toggle:hover svg,
@@ -180,7 +181,7 @@ body {
   margin-top: 4px;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px);
+  transform: translateY(-10px);
   transition: opacity 200ms ease, visibility 200ms ease, transform 200ms ease;
   box-shadow: 0 8px 24px rgba(91, 62, 42, 0.12);
   z-index: 100;
