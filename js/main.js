@@ -106,10 +106,11 @@ function renderDishes(dish) {
       <div class="dish" id="${dish.id}">
         <img src="assets/${dish.image}" alt="${dish.name}">
         <p>${dish.name}</p>
-        <p>Category: ${dish.category}</p>
-        <p>Sub-category: ${dish.subCategory}</p>
         <p>Approximate price: ₱${dish.estimatedCost.toFixed(2)}</p>
         <p>Number of ingredients: ${dish.ingredientsCount}</p>
+        <div>
+          <button id="${dish.id}-add-to-cart" class="add-to-cart">Add</button>
+        </div>
       </div> 
     `;
 }

@@ -241,6 +241,7 @@ main {
   padding: 16px;
   box-shadow: 0 4px 12px rgba(32, 33, 36, 0.08);
 
+  position: relative;
 }
 
 .dish img {
@@ -250,4 +251,26 @@ main {
   border-radius: 10px;
   display: block; 
   margin-bottom: 12px;
+}
+
+.add-to-cart {
+  position: absolute;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 160ms ease, transform 160ms ease;
+  transform: translateY(-160px) translateX(130px);
+}
+
+.add-to-cart:hover {
+  background-color: #d93025;
+  transform: translateY(-160px) translateX(130px) scale(1.05);
+}
+
+.add-to-cart:active {
+  transform: translateY(-160px) translateX(130px) scale(0.95);
 }
