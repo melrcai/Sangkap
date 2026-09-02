@@ -253,8 +253,18 @@ main {
   margin-bottom: 12px;
 }
 
-.add-to-cart {
+.dish-image-container {
+  position: relative;
+}
+
+.add-to-cart-container {
   position: absolute;
+  right: 0px;
+  bottom: 12px;
+  z-index: 1;
+}
+
+.add-to-cart {
   background-color: var(--primary-color);
   color: white;
   border: none;
@@ -263,14 +273,16 @@ main {
   cursor: pointer;
   font-size: 0.9rem;
   transition: background-color 160ms ease, transform 160ms ease;
-  transform: translateY(-160px) translateX(130px);
+  width: 2.5rem;
+  height: 2.5rem;
+  display: block;
 }
 
 .add-to-cart:hover {
   background-color: #d93025;
-  transform: translateY(-160px) translateX(130px) scale(1.05);
+  transform: scale(1.1);
 }
 
 .add-to-cart:active {
-  transform: translateY(-160px) translateX(130px) scale(0.95);
+  transform: scale(0.95);
 }
