@@ -101,13 +101,15 @@ const soupsToggle = document.getElementById('soups-toggle');
 const noodlesToggle = document.getElementById('noodles-toggle');
 const cannedToggle = document.getElementById('canned-food-toggle');
 
+const cart = [];
+
 function renderDishes(dish) {
     return `
       <div class="dish" id="${dish.id}">
         <div class="dish-image-container">
           <img src="assets/${dish.image}" alt="${dish.name}">
           <div class="add-to-cart-container">
-            <svg id="${dish.id}-add-to-cart" class="add-to-cart" viewBox="0 0 24 24">
+            <svg data-dish-id="${dish.id}" class="add-to-cart" viewBox="0 0 24 24">
               <path d="M0 0h24v24H0z" fill="none" />
               <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M12 20v-8m0 0V4m0 8h8m-8 0H4" />
             </svg>
@@ -215,9 +217,26 @@ cannedToggle.addEventListener("click", () => {
   filterSubDishes("Canned");
 });
 
+// Add to Cart
+dishListContainer.addEventListener("click", (event) => {
+  const addButton = event.target.closest('.add-to-cart');
+
+  if (!addButton) {
+    return;
+  }
+
+  const selectedDish = dishes.find(dish => dish.id === addButton.dataset.dishId);
+
+  if (selectedDish) {
+    cart.push(selectedDish);
+    console.log("Added to cart:", selectedDish.name);
+  }
+});
+
 // Cart
 cartToggle.addEventListener("click", () => {
   dishListContainer.innerHTML = `
-    <h2>Cart for added dishes</h2> 
+    <h2>Cart for added dishes</h2>
+    <p>Items in cart: ${cart.length}</p>
   `;
 });
