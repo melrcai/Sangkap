@@ -74,7 +74,6 @@ const dishes = [
 ];
 
 const dishListContainer = document.getElementById('dish-list');
-const toggleDropdown = document.querySelector('.breakfast-dropdown');
 
 const homeToggle = document.getElementById('home-toggle');
 const breakFastToggle = document.getElementById('breakfast-toggle');
@@ -118,6 +117,7 @@ function renderDishes(dish) {
         <p>${dish.name}</p>
         <p>Approximate price: ₱${dish.estimatedCost.toFixed(2)}</p>
         <p>Number of ingredients: ${dish.ingredientsCount}</p>
+        ${dish.quantity ? `<p>Quantity: ${dish.quantity}</p>` : ''}
       </div> 
     `;
 }
@@ -227,16 +227,35 @@ dishListContainer.addEventListener("click", (event) => {
 
   const selectedDish = dishes.find(dish => dish.id === addButton.dataset.dishId);
 
+
   if (selectedDish) {
-    cart.push(selectedDish);
-    console.log("Added to cart:", selectedDish.name);
+    const cartItem = cart.find(item => item.id === selectedDish.id);
+
+    if (cartItem) {
+      cartItem.quantity += 1;
+    } else {
+      cart.push({ ...selectedDish, quantity: 1 });
+    }
+
+    const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+    cartToggle.innerHTML = `
+      Cart
+      <svg aria-hidden="true"><use href="#icon-cart"></use></svg>
+      (${totalItems})
+    `;
   }
 });
 
 // Cart
+
 cartToggle.addEventListener("click", () => {
-  dishListContainer.innerHTML = `
-    <h2>Cart for added dishes</h2>
-    <p>Items in cart: ${cart.length}</p>
-  `;
+  if (cart.length === 0) {
+    dishListContainer.innerHTML = `<p>Your cart is empty.</p>`;
+    return;
+  } else {
+  const addedDishList = cart.map((item) => {
+    return renderDishes(item);
+  });
+  dishListContainer.innerHTML = addedDishList.join('');
+  }
 });
