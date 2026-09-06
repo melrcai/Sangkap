@@ -102,17 +102,17 @@ const cannedToggle = document.getElementById('canned-food-toggle');
 
 const cart = [];
 
-function renderDishes(dish) {
+function renderDishes(dish, showAddButton = true) {
     return `
       <div class="dish" id="${dish.id}">
         <div class="dish-image-container">
           <img src="assets/${dish.image}" alt="${dish.name}">
-          <div class="add-to-cart-container">
+          ${showAddButton ? `<div class="add-to-cart-container">
             <svg data-dish-id="${dish.id}" class="add-to-cart" viewBox="0 0 24 24">
               <path d="M0 0h24v24H0z" fill="none" />
               <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M12 20v-8m0 0V4m0 8h8m-8 0H4" />
             </svg>
-          </div>
+          </div>` : ''}
         </div>
         <p>${dish.name}</p>
         <p>Approximate price: ₱${dish.estimatedCost.toFixed(2)}</p>
@@ -254,7 +254,7 @@ cartToggle.addEventListener("click", () => {
     return;
   } else {
   const addedDishList = cart.map((item) => {
-    return renderDishes(item);
+    return renderDishes(item, false);
   });
   dishListContainer.innerHTML = addedDishList.join('');
   }
