@@ -6,7 +6,17 @@ const dishes = [
     category: "Hapunan at Tanghalian",
     subCategory: "Chicken",
     estimatedCost: 189,
-    ingredientsCount: 8
+    ingredientsCount: 8,
+    ingredients: [
+    { name: "Chicken Breast", cost: 120, amount: "500g" },
+    { name: "Soy sauce", cost: 15, amount: "1/4 cup" },
+    { name: "Vinegar", cost: 15, amount: "1/4 cup" },
+    { name: "Garlic", cost: 10, amount: "1 head" },
+    { name: "Bay leaves", cost: 5, amount: "3 pcs" },
+    { name: "Black peppercorns", cost: 5, amount: "1 tsp" },
+    { name: "Cooking oil", cost: 10, amount: "1 tbsp" },
+    { name: "Water", cost: 0, amount: "1/2 cup" }
+  ]
   },
   {
     id: "dish-2",
@@ -15,7 +25,17 @@ const dishes = [
     category: "Hapunan at Tanghalian",
     subCategory: "Pork",
     estimatedCost: 189,
-    ingredientsCount: 8
+    ingredientsCount: 8,
+    ingredients: [
+    { name: "Pork Belly", cost: 120, amount: "500g" },
+    { name: "Soy sauce", cost: 15, amount: "1/4 cup" },
+    { name: "Vinegar", cost: 15, amount: "1/4 cup" },
+    { name: "Garlic", cost: 10, amount: "1 head" },
+    { name: "Bay leaves", cost: 5, amount: "3 pcs" },
+    { name: "Black peppercorns", cost: 5, amount: "1 tsp" },
+    { name: "Cooking oil", cost: 10, amount: "1 tbsp" },
+    { name: "Water", cost: 0, amount: "1/2 cup" }
+  ]
   },
   {
     id: "dish-3",
@@ -24,7 +44,13 @@ const dishes = [
     category: "Almusal",
     subCategory: "Rice Porridge",
     estimatedCost: 189,
-    ingredientsCount: 5
+    ingredientsCount: 5,
+    ingredients: [
+    { name: "Glutinous Rice", cost: 50, amount: "1 cup" },
+    { name: "Cocoa Powder", cost: 30, amount: "1/4 cup" },
+    { name: "Brown Sugar", cost: 20, amount: "1/4 cup" },
+    { name: "Evaporated Milk", cost: 25, amount: "1/2 cup" },
+  ],
   },
   {
     id: "dish-4",
@@ -33,7 +59,13 @@ const dishes = [
     category: "Almusal",
     subCategory: "Silog",
     estimatedCost: 189,
-    ingredientsCount: 6
+    ingredientsCount: 6,
+    ingredients: [
+    { name: "Chicken", cost: 120, amount: "200g" },
+    { name: "Left over rice", cost: 0, amount: "1 cup" },
+    { name: "Garlic", cost: 10, amount: "1 clove" },
+    { name: "Egg", cost: 15, amount: "1 pc" },
+  ],
   },
   {
     id: "dish-5",
@@ -42,7 +74,17 @@ const dishes = [
     category: "Hapunan at Tanghalian",
     subCategory: "Beef",
     estimatedCost: 189,
-    ingredientsCount: 6
+    ingredientsCount: 6,
+    ingredients: [
+    { name: "Beef", cost: 120, amount: "200g" },
+    { name: "Soy sauce", cost: 15, amount: "1/4 cup" },
+    { name: "Calamansi", cost: 10, amount: "2 pcs" },
+    { name: "White Onion", cost: 10, amount: "1 pc" },
+    { name: "Garlic", cost: 10, amount: "1 clove" },
+    { name: "Cooking oil", cost: 10, amount: "1 tbsp" },
+    { name: "Water", cost: 0, amount: "1/2 cup" },
+    { name: "Oyster sauce", cost: 15, amount: "1/2 cup" }
+  ],
   },
   {
     id: "dish-6",
@@ -51,7 +93,10 @@ const dishes = [
     category: "Almusal",
     subCategory: "Drinks",
     estimatedCost: 189,
-    ingredientsCount: 1
+    ingredientsCount: 1,
+    ingredients: [
+    { name: "Kopiko Blanca Twin Pack", cost: 16, amount: "1 packet" }
+  ]
   },
   {
     id: "dish-7",
@@ -60,7 +105,10 @@ const dishes = [
     category: "Instant Meals",
     subCategory: "Noodles",
     estimatedCost: 189,
-    ingredientsCount: 1
+    ingredientsCount: 1,
+    ingredients: [
+    { name: "Pancit Canton", cost: 17, amount: "1 packet" }
+  ]
   },
   {
     id: "dish-8",
@@ -69,7 +117,10 @@ const dishes = [
     category: "Instant Meals",
     subCategory: "Canned",
     estimatedCost: 189,
-    ingredientsCount: 1
+    ingredientsCount: 1,
+    ingredients: [
+    { name: "Century Tuna", cost: 43, amount: "1 can" }
+  ]
   }
 ];
 
@@ -101,8 +152,12 @@ const noodlesToggle = document.getElementById('noodles-toggle');
 const cannedToggle = document.getElementById('canned-food-toggle');
 
 const cart = [];
+let isCartVisible = false;
 
 function renderDishes(dish, showAddButton = true) {
+    const cartItem = cart.find(item => item.id === dish.id);
+    const quantity = dish.quantity || (cartItem ? cartItem.quantity : 0);
+
     return `
       <div class="dish" id="${dish.id}">
         <div class="dish-image-container">
@@ -117,7 +172,7 @@ function renderDishes(dish, showAddButton = true) {
         <p>${dish.name}</p>
         <p>Approximate price: ₱${dish.estimatedCost.toFixed(2)}</p>
         <p>Number of ingredients: ${dish.ingredientsCount}</p>
-        ${dish.quantity ? `<p>Quantity: ${dish.quantity}</p>` : ''}
+        <p class="dish-quantity">${quantity > 0 ? `Quantity: ${quantity}` : ''}</p>
       </div> 
     `;
 }
@@ -129,9 +184,9 @@ const dishList = dishes.map((dish) => {
 
 function filterDishes(category) {
   //console.log("‼️filterDishes function was called with category:", category);
-  
+  isCartVisible = false;
   const categoryDish = dishes.filter(currentDish => currentDish.category === category);
-  console.table(categoryDish);
+  //console.table(categoryDish);
   
   dishListContainer.innerHTML = categoryDish.map((dish) => {
     return renderDishes(dish);
@@ -140,6 +195,7 @@ function filterDishes(category) {
 
 
 function filterSubDishes(subCategory) {
+  isCartVisible = false;
   const categoryDish = dishes.filter(currentDish => currentDish.subCategory === subCategory);
   if (categoryDish.length === 0) {
     dishListContainer.innerHTML = `<p>No dishes found for sub-category: ${subCategory}</p>`;
@@ -151,6 +207,7 @@ function filterSubDishes(subCategory) {
 }
 
 homeToggle.addEventListener("click", () => {
+  isCartVisible = false;
   dishListContainer.innerHTML = dishList.join('');
 });
 
@@ -229,12 +286,19 @@ dishListContainer.addEventListener("click", (event) => {
 
 
   if (selectedDish) {
-    const cartItem = cart.find(item => item.id === selectedDish.id);
+    let cartItem = cart.find(item => item.id === selectedDish.id);
 
     if (cartItem) {
       cartItem.quantity += 1;
     } else {
-      cart.push({ ...selectedDish, quantity: 1 });
+      cartItem = { ...selectedDish, quantity: 1 };
+      cart.push(cartItem);
+    }
+
+    const dishCard = addButton.closest('.dish');
+    const quantityElement = dishCard.querySelector('.dish-quantity');
+    if (quantityElement) {
+      quantityElement.textContent = `Quantity: ${cartItem.quantity}`;
     }
 
     const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
@@ -247,8 +311,8 @@ dishListContainer.addEventListener("click", (event) => {
 });
 
 // Cart
-
 cartToggle.addEventListener("click", () => {
+  isCartVisible = true;
   if (cart.length === 0) {
     dishListContainer.innerHTML = `<p>Your cart is empty.</p>`;
     return;
@@ -259,3 +323,51 @@ cartToggle.addEventListener("click", () => {
   dishListContainer.innerHTML = addedDishList.join('');
   }
 });
+
+// Options. Either to show the full ingredients of play the game 
+function displayDishDetails(dish) {
+  dishListContainer.innerHTML = `
+    <div class="dish-details">
+      <h2>${dish.name}</h2>
+      <img src="assets/${dish.image}" alt="${dish.name}">
+      <p>Estimated Total: ₱${dish.estimatedCost.toFixed(2)}</p>
+
+      <h3>Ingredients:</h3>
+      <ul class="ingredients-list">
+        ${dish.ingredients.map(ing => `
+          <li>
+            <span>${ing.name} (${ing.amount})</span> — 
+            <strong>₱${ing.cost.toFixed(2)}</strong>
+          </li>
+        `).join('')}
+      </ul>
+    </div>
+  `;
+
+  document.getElementById('back-button').addEventListener('click', () => {
+    isCartVisible = true;
+    const addedDishList = cart.map(item => renderDishes(item, false));
+    dishListContainer.innerHTML = addedDishList.join('');
+});
+}
+
+dishListContainer.addEventListener("click", (event) => {
+  if (!isCartVisible) {
+    return;
+  }
+  const dishElement = event.target.closest('.dish');
+  if (!dishElement) {
+    return;
+  }
+  const selectedDish = dishes.find(dish => dish.id === dishElement.id);
+  if (selectedDish) {
+    displayDishDetails(selectedDish);
+  }
+});
+
+const backButton = document.createElement('button');
+backButton.textContent = 'Back to Dish List';
+backButton.addEventListener('click', () => {
+  dishListContainer.innerHTML = dishList.join('');
+});
+dishListContainer.appendChild(backButton);
