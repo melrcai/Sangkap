@@ -344,12 +344,8 @@ function displayDishDetails(dish) {
     </div>
   `;
 
-  document.getElementById('back-button').addEventListener('click', () => {
-    isCartVisible = true;
-    const addedDishList = cart.map(item => renderDishes(item, false));
-    dishListContainer.innerHTML = addedDishList.join('');
-});
-}
+  backToDishList();
+};
 
 dishListContainer.addEventListener("click", (event) => {
   if (!isCartVisible) {
@@ -365,9 +361,13 @@ dishListContainer.addEventListener("click", (event) => {
   }
 });
 
-const backButton = document.createElement('button');
-backButton.textContent = 'Back to Dish List';
-backButton.addEventListener('click', () => {
-  dishListContainer.innerHTML = dishList.join('');
-});
-dishListContainer.appendChild(backButton);
+function backToDishList() {
+  const backButton = document.createElement('button');
+  backButton.textContent = '← Back to Dish List';
+  backButton.classList.add('back-button');
+  backButton.addEventListener('click', () => {
+    isCartVisible = false;
+    dishListContainer.innerHTML = dishList.join('');
+  });
+  dishListContainer.appendChild(backButton);
+}
