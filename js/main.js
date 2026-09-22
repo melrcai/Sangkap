@@ -5,7 +5,6 @@ const dishes = [
     image: "chicken-adobo.png",
     category: "Hapunan at Tanghalian",
     subCategory: "Chicken",
-    estimatedCost: 189,
     ingredientsCount: 8,
     ingredients: [
     { name: "Chicken Breast", cost: 120, amount: "500g" },
@@ -24,7 +23,6 @@ const dishes = [
     image: "pork-adobo.png",
     category: "Hapunan at Tanghalian",
     subCategory: "Pork",
-    estimatedCost: 189,
     ingredientsCount: 8,
     ingredients: [
     { name: "Pork Belly", cost: 120, amount: "500g" },
@@ -43,7 +41,6 @@ const dishes = [
     image: "champorado.png",
     category: "Almusal",
     subCategory: "Rice Porridge",
-    estimatedCost: 189,
     ingredientsCount: 5,
     ingredients: [
     { name: "Glutinous Rice", cost: 50, amount: "1 cup" },
@@ -58,7 +55,6 @@ const dishes = [
     image: "chicksilog.png",
     category: "Almusal",
     subCategory: "Silog",
-    estimatedCost: 189,
     ingredientsCount: 6,
     ingredients: [
     { name: "Chicken", cost: 120, amount: "200g" },
@@ -73,7 +69,6 @@ const dishes = [
     image: "bistek-tagalog.png",
     category: "Hapunan at Tanghalian",
     subCategory: "Beef",
-    estimatedCost: 189,
     ingredientsCount: 6,
     ingredients: [
     { name: "Beef", cost: 120, amount: "200g" },
@@ -92,7 +87,6 @@ const dishes = [
     image: "blanca.png",
     category: "Almusal",
     subCategory: "Drinks",
-    estimatedCost: 189,
     ingredientsCount: 1,
     ingredients: [
     { name: "Kopiko Blanca Twin Pack", cost: 16, amount: "1 packet" }
@@ -104,7 +98,6 @@ const dishes = [
     image: "pancit-canton.png",
     category: "Instant Meals",
     subCategory: "Noodles",
-    estimatedCost: 189,
     ingredientsCount: 1,
     ingredients: [
     { name: "Pancit Canton", cost: 17, amount: "1 packet" }
@@ -116,7 +109,6 @@ const dishes = [
     image: "century.png",
     category: "Instant Meals",
     subCategory: "Canned",
-    estimatedCost: 189,
     ingredientsCount: 1,
     ingredients: [
     { name: "Century Tuna", cost: 43, amount: "1 can" }
@@ -154,6 +146,10 @@ const cannedToggle = document.getElementById('canned-food-toggle');
 const cart = [];
 let isCartVisible = false;
 
+function getDishCost(dish) {
+  return dish.ingredients.reduce((total, ingredient) => total + ingredient.cost, 0);
+}
+
 function renderDishes(dish, showAddButton = true) {
     const cartItem = cart.find(item => item.id === dish.id);
     const quantity = dish.quantity || (cartItem ? cartItem.quantity : 0);
@@ -170,7 +166,7 @@ function renderDishes(dish, showAddButton = true) {
           </div>` : ''}
         </div>
         <p>${dish.name}</p>
-        <p>Approximate price: ₱${dish.estimatedCost.toFixed(2)}</p>
+        <p>Approximate price: ₱${getDishCost(dish).toFixed(2)}</p>
         <p>Number of ingredients: ${dish.ingredientsCount}</p>
         <p class="dish-quantity">${quantity > 0 ? `Quantity: ${quantity}` : ''}</p>
       </div> 
@@ -324,13 +320,46 @@ cartToggle.addEventListener("click", () => {
   }
 });
 
-// Options. Either to show the full ingredients of play the game 
+// Options. Either to show the full ingredients or play the game 
+dishListContainer.addEventListener("click", (event) => {
+  if (!isCartVisible) {
+    return;
+  }
+  const dishElement = event.target.closest('.dish');
+  if (!dishElement) {
+    return;
+  }
+  const selectedDish = dishes.find(dish => dish.id === dishElement.id);
+  if (selectedDish) {
+    dishListContainer.innerHTML = `
+      <div class="dish-option">
+        <button class="option-button" id="view-ingredients">View Ingredients</button>
+        <button class="option-button" id="play-game">Play Game</button>
+      </div>
+    `;
+
+  const viewIngredientsButton = document.getElementById('view-ingredients');
+  const playGameButton = document.getElementById('play-game');
+
+    viewIngredientsButton.addEventListener('click', () => {
+      displayDishDetails(selectedDish);
+    });
+
+    playGameButton.addEventListener('click', () => {
+      // Handle play game button click
+      console.log("Play game clicked for:", selectedDish.name);
+    });
+
+    backToCart()
+  }
+});
+
 function displayDishDetails(dish) {
   dishListContainer.innerHTML = `
     <div class="dish-details">
       <h2>${dish.name}</h2>
       <img src="assets/${dish.image}" alt="${dish.name}">
-      <p>Estimated Total: ₱${dish.estimatedCost.toFixed(2)}</p>
+      <p>Estimated Total: ₱${getDishCost(dish).toFixed(2)}</p>
 
       <h3>Ingredients:</h3>
       <ul class="ingredients-list">
@@ -344,30 +373,41 @@ function displayDishDetails(dish) {
     </div>
   `;
 
+  backToCart();
   backToDishList();
 };
 
-dishListContainer.addEventListener("click", (event) => {
-  if (!isCartVisible) {
-    return;
+function getBackButtonsContainer() {
+  let container = dishListContainer.querySelector('.back-buttons-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.classList.add('back-buttons-container');
+    dishListContainer.appendChild(container);
   }
-  const dishElement = event.target.closest('.dish');
-  if (!dishElement) {
-    return;
-  }
-  const selectedDish = dishes.find(dish => dish.id === dishElement.id);
-  if (selectedDish) {
-    displayDishDetails(selectedDish);
-  }
-});
+  return container;
+}
 
 function backToDishList() {
   const backButton = document.createElement('button');
   backButton.textContent = '← Back to Dish List';
-  backButton.classList.add('back-button');
+  backButton.classList.add('back-button', 'secondary');
   backButton.addEventListener('click', () => {
     isCartVisible = false;
     dishListContainer.innerHTML = dishList.join('');
   });
-  dishListContainer.appendChild(backButton);
+  getBackButtonsContainer().appendChild(backButton);
+};
+
+function backToCart() {
+  const backButton = document.createElement('button');
+  backButton.textContent = '← Back to Cart';
+  backButton.classList.add('back-button');
+
+  backButton.addEventListener('click', () => {
+    isCartVisible = true;
+    const addedDishList = cart.map(item => renderDishes(item, false));
+    dishListContainer.innerHTML = addedDishList.join('');
+  });
+
+  getBackButtonsContainer().appendChild(backButton);
 }

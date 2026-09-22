@@ -15,11 +15,6 @@
     padding: 14px;
   }
 
-  .header-container {
-    align-items: stretch;
-    padding: 16px;
-  }
-
   .logo-container {
     justify-content: center;
   }
@@ -54,6 +49,11 @@ body {
 
 /* Header */
 .header-container {
+  position: sticky;
+  top: 0px;
+  z-index: 100;
+  align-items: stretch;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -287,10 +287,17 @@ main {
   transform: scale(0.95);
 }
 
+.back-buttons-container {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
 .back-button {
-  grid-column: 1 / -1; 
-  justify-self: center; 
-  
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -302,23 +309,37 @@ main {
   
   color: #fff;
   background-color: var(--primary-color);
-  border: none;
+  border: 1px solid var(--primary-color);
   border-radius: 8px;
   cursor: pointer;
   
   box-shadow: 0 2px 6px rgba(234, 67, 53, 0.25);
-  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-  margin-bottom: 16px;
+  transition: all 160ms ease;
 }
 
 .back-button:hover {
   background-color: #d93025;
+  border-color: #d93025;
   transform: translateY(-1px);
   box-shadow: 0 4px 10px rgba(234, 67, 53, 0.35);
 }
 
 .back-button:active {
   transform: translateY(0);
+}
+
+.back-button.secondary {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+  box-shadow: 0 2px 6px rgba(91, 62, 42, 0.08);
+}
+
+.back-button.secondary:hover {
+  background-color: #fff1e8;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 10px rgba(91, 62, 42, 0.12);
 }
 
 .dish-details {
@@ -385,4 +406,69 @@ main {
 
 .ingredients-list li strong {
   color: var(--accent-color);
+}
+
+/* Dish Option [View or Play] */
+.dish-option {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 520px;
+  margin: 32px auto 16px;
+  padding: 0 16px;
+}
+
+.option-button {
+  width: 100%;
+  padding: 44px 24px;
+  font-size: 1.5rem;
+  font-family: inherit;
+  font-weight: 700;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 6px 18px rgba(91, 62, 42, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.option-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(91, 62, 42, 0.14);
+}
+
+.option-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(91, 62, 42, 0.1);
+}
+
+/* View Ingredients Option Button */
+#view-ingredients {
+  background-color: var(--surface-color);
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+#view-ingredients:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Play Game Option Button */
+#play-game {
+  background-color: var(--secondary-color);
+  color: #4a3400;
+  border-color: #f2b400;
+}
+
+#play-game:hover {
+  background-color: #e5ab04;
+  color: #2b1e00;
 }
