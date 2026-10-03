@@ -7,15 +7,86 @@ const dishes = [
     subCategory: "Chicken",
     ingredientsCount: 8,
     ingredients: [
-    { name: "Chicken Breast", cost: 120, amount: "500g" },
-    { name: "Soy sauce", cost: 15, amount: "1/4 cup" },
-    { name: "Vinegar", cost: 15, amount: "1/4 cup" },
-    { name: "Garlic", cost: 10, amount: "1 head" },
-    { name: "Bay leaves", cost: 5, amount: "3 pcs" },
-    { name: "Black peppercorns", cost: 5, amount: "1 tsp" },
-    { name: "Cooking oil", cost: 10, amount: "1 tbsp" },
-    { name: "Water", cost: 0, amount: "1/2 cup" }
-  ]
+      {
+        id: "adobo-chicken",
+        name: "Chicken Breast",
+        cost: 120,
+        amount: "500g",
+        required: true,
+        substitutes: [
+          { name: "Chicken Wings / Neck", cost: 75, amount: "500g" },
+          { name: "Tokwa (Tofu - Tipid Hack)", cost: 35, amount: "400g" },
+          { name: "Boiled Eggs (Egg Adobo)", cost: 40, amount: "4 pcs" }
+        ]
+      },
+      {
+        id: "adobo-soysauce",
+        name: "Soy sauce",
+        cost: 15,
+        amount: "1/4 cup",
+        required: true,
+        substitutes: [
+          { name: "Soy sauce (Tingi Sachet)", cost: 6, amount: "1 sachet" }
+        ]
+      },
+      {
+        id: "adobo-vinegar",
+        name: "Vinegar",
+        cost: 15,
+        amount: "1/4 cup",
+        required: true,
+        substitutes: [
+          { name: "Vinegar (Tingi Sachet)", cost: 6, amount: "1 sachet" }
+        ]
+      },
+      {
+        id: "adobo-garlic",
+        name: "Garlic",
+        cost: 10,
+        amount: "1 head",
+        required: true,
+        substitutes: [
+          { name: "Garlic (Tingi cloves)", cost: 4, amount: "3 cloves" },
+          { name: "Garlic Powder (Sachet)", cost: 5, amount: "1 pack" }
+        ]
+      },
+      {
+        id: "adobo-bayleaves",
+        name: "Bay leaves (Dahon ng Laura)",
+        cost: 5,
+        amount: "3 pcs",
+        required: false,
+        substitutes: []
+      },
+      {
+        id: "adobo-pepper",
+        name: "Black peppercorns",
+        cost: 5,
+        amount: "1 tsp",
+        required: false,
+        substitutes: [
+          { name: "Ground Black Pepper (Sachet)", cost: 3, amount: "1 packet" }
+        ]
+      },
+      {
+        id: "adobo-oil",
+        name: "Cooking oil",
+        cost: 10,
+        amount: "1 tbsp",
+        required: true,
+        substitutes: [
+          { name: "Cooking oil (Tingi pouch)", cost: 5, amount: "1 pouch" }
+        ]
+      },
+      {
+        id: "adobo-water",
+        name: "Water",
+        cost: 0,
+        amount: "1/2 cup",
+        required: false,
+        substitutes: []
+      }
+    ]
   },
   {
     id: "dish-2",
@@ -25,15 +96,85 @@ const dishes = [
     subCategory: "Pork",
     ingredientsCount: 8,
     ingredients: [
-    { name: "Pork Belly", cost: 120, amount: "500g" },
-    { name: "Soy sauce", cost: 15, amount: "1/4 cup" },
-    { name: "Vinegar", cost: 15, amount: "1/4 cup" },
-    { name: "Garlic", cost: 10, amount: "1 head" },
-    { name: "Bay leaves", cost: 5, amount: "3 pcs" },
-    { name: "Black peppercorns", cost: 5, amount: "1 tsp" },
-    { name: "Cooking oil", cost: 10, amount: "1 tbsp" },
-    { name: "Water", cost: 0, amount: "1/2 cup" }
-  ]
+      {
+        id: "porkadobo-meat",
+        name: "Pork Belly",
+        cost: 120,
+        amount: "500g",
+        required: true,
+        substitutes: [
+          { name: "Pork Kasim (Shoulder)", cost: 90, amount: "500g" },
+          { name: "Tokwa (Adobong Tokwa)", cost: 35, amount: "400g" },
+          { name: "Canned Luncheon Meat", cost: 50, amount: "1 can" }
+        ]
+      },
+      {
+        id: "porkadobo-soysauce",
+        name: "Soy sauce",
+        cost: 15,
+        amount: "1/4 cup",
+        required: true,
+        substitutes: [
+          { name: "Soy sauce (Tingi Sachet)", cost: 6, amount: "1 sachet" }
+        ]
+      },
+      {
+        id: "porkadobo-vinegar",
+        name: "Vinegar",
+        cost: 15,
+        amount: "1/4 cup",
+        required: true,
+        substitutes: [
+          { name: "Vinegar (Tingi Sachet)", cost: 6, amount: "1 sachet" }
+        ]
+      },
+      {
+        id: "porkadobo-garlic",
+        name: "Garlic",
+        cost: 10,
+        amount: "1 head",
+        required: true,
+        substitutes: [
+          { name: "Garlic (Tingi cloves)", cost: 4, amount: "3 cloves" }
+        ]
+      },
+      {
+        id: "porkadobo-bayleaves",
+        name: "Bay leaves",
+        cost: 5,
+        amount: "3 pcs",
+        required: false,
+        substitutes: []
+      },
+      {
+        id: "porkadobo-pepper",
+        name: "Black peppercorns",
+        cost: 5,
+        amount: "1 tsp",
+        required: false,
+        substitutes: [
+          { name: "Ground Black Pepper (Sachet)", cost: 3, amount: "1 packet" }
+        ]
+      },
+      {
+        id: "porkadobo-oil",
+        name: "Cooking oil",
+        cost: 10,
+        amount: "1 tbsp",
+        required: true,
+        substitutes: [
+          { name: "Cooking oil (Tingi pouch)", cost: 5, amount: "1 pouch" }
+        ]
+      },
+      {
+        id: "porkadobo-water",
+        name: "Water",
+        cost: 0,
+        amount: "1/2 cup",
+        required: false,
+        substitutes: []
+      }
+    ]
   },
   {
     id: "dish-3",
@@ -41,13 +182,52 @@ const dishes = [
     image: "champorado.png",
     category: "Almusal",
     subCategory: "Rice Porridge",
-    ingredientsCount: 5,
+    ingredientsCount: 4,
     ingredients: [
-    { name: "Glutinous Rice", cost: 50, amount: "1 cup" },
-    { name: "Cocoa Powder", cost: 30, amount: "1/4 cup" },
-    { name: "Brown Sugar", cost: 20, amount: "1/4 cup" },
-    { name: "Evaporated Milk", cost: 25, amount: "1/2 cup" },
-  ],
+      {
+        id: "champ-rice",
+        name: "Glutinous Rice (Malagkit)",
+        cost: 50,
+        amount: "1 cup",
+        required: true,
+        substitutes: [
+          { name: "Regular Dinorado Rice", cost: 22, amount: "1 cup" },
+          { name: "Rolled Oatmeal", cost: 25, amount: "1 cup" }
+        ]
+      },
+      {
+        id: "champ-cocoa",
+        name: "Cocoa Powder",
+        cost: 30,
+        amount: "1/4 cup",
+        required: true,
+        substitutes: [
+          { name: "Tablea Batirol (3 pcs)", cost: 20, amount: "3 pcs" },
+          { name: "Milo Drink Sachet", cost: 12, amount: "1 sachet" }
+        ]
+      },
+      {
+        id: "champ-sugar",
+        name: "Brown Sugar",
+        cost: 20,
+        amount: "1/4 cup",
+        required: true,
+        substitutes: [
+          { name: "White Sugar (Tingi pack)", cost: 10, amount: "1/4 cup" }
+        ]
+      },
+      {
+        id: "champ-milk",
+        name: "Evaporated Milk",
+        cost: 25,
+        amount: "1/2 cup",
+        required: false,
+        substitutes: [
+          { name: "Bear Brand Powdered Milk", cost: 12, amount: "1 sachet" },
+          { name: "Condensed Milk Sachet", cost: 14, amount: "1 sachet" }
+        ]
+      }
+    ]
   },
   {
     id: "dish-4",
@@ -55,13 +235,49 @@ const dishes = [
     image: "chicksilog.png",
     category: "Almusal",
     subCategory: "Silog",
-    ingredientsCount: 6,
+    ingredientsCount: 4,
     ingredients: [
-    { name: "Chicken", cost: 120, amount: "200g" },
-    { name: "Left over rice", cost: 0, amount: "1 cup" },
-    { name: "Garlic", cost: 10, amount: "1 clove" },
-    { name: "Egg", cost: 15, amount: "1 pc" },
-  ],
+      {
+        id: "silog-chicken",
+        name: "Fried Chicken Meat",
+        cost: 120,
+        amount: "200g",
+        required: true,
+        substitutes: [
+          { name: "Chicken Hotdog", cost: 30, amount: "2 pcs" },
+          { name: "Chicken Nuggets (Tingi)", cost: 45, amount: "4 pcs" },
+          { name: "Extra Fried Egg", cost: 12, amount: "1 pc" }
+        ]
+      },
+      {
+        id: "silog-rice",
+        name: "Leftover Rice (Sinangag)",
+        cost: 0,
+        amount: "1 cup",
+        required: true,
+        substitutes: []
+      },
+      {
+        id: "silog-garlic",
+        name: "Garlic",
+        cost: 10,
+        amount: "1 clove",
+        required: false,
+        substitutes: [
+          { name: "Garlic (Tingi)", cost: 3, amount: "1 clove" }
+        ]
+      },
+      {
+        id: "silog-egg",
+        name: "Egg",
+        cost: 15,
+        amount: "1 pc",
+        required: true,
+        substitutes: [
+          { name: "Small Egg", cost: 10, amount: "1 pc" }
+        ]
+      }
+    ]
   },
   {
     id: "dish-5",
@@ -69,17 +285,90 @@ const dishes = [
     image: "bistek-tagalog.png",
     category: "Hapunan at Tanghalian",
     subCategory: "Beef",
-    ingredientsCount: 6,
+    ingredientsCount: 8,
     ingredients: [
-    { name: "Beef", cost: 120, amount: "200g" },
-    { name: "Soy sauce", cost: 15, amount: "1/4 cup" },
-    { name: "Calamansi", cost: 10, amount: "2 pcs" },
-    { name: "White Onion", cost: 10, amount: "1 pc" },
-    { name: "Garlic", cost: 10, amount: "1 clove" },
-    { name: "Cooking oil", cost: 10, amount: "1 tbsp" },
-    { name: "Water", cost: 0, amount: "1/2 cup" },
-    { name: "Oyster sauce", cost: 15, amount: "1/2 cup" }
-  ],
+      {
+        id: "bistek-beef",
+        name: "Beef Sirloin",
+        cost: 120,
+        amount: "200g",
+        required: true,
+        substitutes: [
+          { name: "Pork Tenderloin (Porksteak)", cost: 75, amount: "200g" },
+          { name: "Tokwa Steak (Tofu)", cost: 35, amount: "300g" },
+          { name: "Canned Corned Beef", cost: 45, amount: "1 can" }
+        ]
+      },
+      {
+        id: "bistek-soysauce",
+        name: "Soy sauce",
+        cost: 15,
+        amount: "1/4 cup",
+        required: true,
+        substitutes: [
+          { name: "Soy sauce (Tingi Sachet)", cost: 6, amount: "1 sachet" }
+        ]
+      },
+      {
+        id: "bistek-calamansi",
+        name: "Calamansi",
+        cost: 10,
+        amount: "2 pcs",
+        required: true,
+        substitutes: [
+          { name: "Vinegar (Tingi substitute)", cost: 5, amount: "1 sachet" }
+        ]
+      },
+      {
+        id: "bistek-onion",
+        name: "White Onion",
+        cost: 10,
+        amount: "1 pc",
+        required: true,
+        substitutes: [
+          { name: "Red Onion (Small)", cost: 6, amount: "1 pc" },
+          { name: "Spring Onions (Sibuyas Dahon)", cost: 5, amount: "1 bunch" }
+        ]
+      },
+      {
+        id: "bistek-garlic",
+        name: "Garlic",
+        cost: 10,
+        amount: "1 clove",
+        required: false,
+        substitutes: [
+          { name: "Garlic (Tingi)", cost: 3, amount: "1 clove" }
+        ]
+      },
+      {
+        id: "bistek-oil",
+        name: "Cooking oil",
+        cost: 10,
+        amount: "1 tbsp",
+        required: true,
+        substitutes: [
+          { name: "Cooking oil (Tingi pouch)", cost: 5, amount: "1 pouch" }
+        ]
+      },
+      {
+        id: "bistek-water",
+        name: "Water",
+        cost: 0,
+        amount: "1/2 cup",
+        required: false,
+        substitutes: []
+      },
+      {
+        id: "bistek-oyster",
+        name: "Oyster sauce",
+        cost: 15,
+        amount: "1/2 cup",
+        required: false,
+        substitutes: [
+          { name: "Oyster sauce (Tingi Sachet)", cost: 7, amount: "1 sachet" }
+        ]
+      }
+    ]
   },
   {
     id: "dish-6",
@@ -89,8 +378,18 @@ const dishes = [
     subCategory: "Drinks",
     ingredientsCount: 1,
     ingredients: [
-    { name: "Kopiko Blanca Twin Pack", cost: 16, amount: "1 packet" }
-  ]
+      {
+        id: "blanca-pack",
+        name: "Kopiko Blanca Twin Pack",
+        cost: 16,
+        amount: "1 packet",
+        required: true,
+        substitutes: [
+          { name: "Single Sachet Blanca", cost: 9, amount: "1 single pack" },
+          { name: "Black Coffee + Tingi Sugar", cost: 6, amount: "1 set" }
+        ]
+      }
+    ]
   },
   {
     id: "dish-7",
@@ -100,8 +399,18 @@ const dishes = [
     subCategory: "Noodles",
     ingredientsCount: 1,
     ingredients: [
-    { name: "Pancit Canton", cost: 17, amount: "1 packet" }
-  ]
+      {
+        id: "canton-pack",
+        name: "Pancit Canton",
+        cost: 17,
+        amount: "1 packet",
+        required: true,
+        substitutes: [
+          { name: "Lucky Me Instant Mami", cost: 13, amount: "1 pack" },
+          { name: "Payless Pancit Canton (Tipid)", cost: 12, amount: "1 pack" }
+        ]
+      }
+    ]
   },
   {
     id: "dish-8",
@@ -111,8 +420,18 @@ const dishes = [
     subCategory: "Canned",
     ingredientsCount: 1,
     ingredients: [
-    { name: "Century Tuna", cost: 43, amount: "1 can" }
-  ]
+      {
+        id: "tuna-can",
+        name: "Century Tuna",
+        cost: 43,
+        amount: "1 can",
+        required: true,
+        substitutes: [
+          { name: "555 Sardines (Tomato Sauce)", cost: 24, amount: "1 can" },
+          { name: "San Marino Corned Tuna", cost: 38, amount: "1 can" }
+        ]
+      }
+    ]
   }
 ];
 
@@ -325,32 +644,33 @@ dishListContainer.addEventListener("click", (event) => {
   if (!isCartVisible) {
     return;
   }
+
   const dishElement = event.target.closest('.dish');
   if (!dishElement) {
     return;
   }
+
   const selectedDish = dishes.find(dish => dish.id === dishElement.id);
   if (selectedDish) {
     dishListContainer.innerHTML = `
       <div class="dish-option">
         <button class="option-button" id="view-ingredients">View Ingredients</button>
-        <button class="option-button" id="play-game">Play Game</button>
+        <button class="option-button" id="play-game">Budget Your Ingredients (Game)</button>
       </div>
     `;
 
-  const viewIngredientsButton = document.getElementById('view-ingredients');
-  const playGameButton = document.getElementById('play-game');
+    const viewIngredientsButton = document.getElementById('view-ingredients');
+    const playGameButton = document.getElementById('play-game');
 
     viewIngredientsButton.addEventListener('click', () => {
       displayDishDetails(selectedDish);
     });
 
     playGameButton.addEventListener('click', () => {
-      // Handle play game button click
-      console.log("Play game clicked for:", selectedDish.name);
+      renderBudgetSetup(selectedDish);
     });
 
-    backToCart()
+    backToCart();
   }
 });
 
@@ -376,7 +696,45 @@ function displayDishDetails(dish) {
   backToCart();
   backToDishList();
 };
+//  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+function renderBudgetSetup(dish) {
+  const originalCost = getDishCost(dish);
+  const defaultBudget = Math.max(20, Math.round(originalCost * 0.75));
 
+  dishListContainer.innerHTML = `
+    <div class="budget-setup-card">
+      <h2>Budget Your Ingredients Challenge</h2>
+      <p class="budget-subtitle">Can you cook this dish strictly within your budget? Alter ingredients and choose cheaper substitutes!</p>
+
+      <div class="dish-preview">
+        <img src="assets/${dish.image}" alt="${dish.name}">
+        <div>
+          <h3>${dish.name}</h3>
+          <p>Original Recipe Cost: <strong>₱${originalCost.toFixed(2)}</strong></p>
+          <small style="color: var(--muted-color);">${dish.ingredients.length} ingredients in recipe</small>
+        </div>
+      </div>
+
+      <div class="budget-input-section">
+        <label for="budget-input">Enter Your Target Budget (₱):</label>
+        <div class="budget-input-wrapper">
+          <span class="budget-currency-symbol">₱</span>
+          <input type="number" id="budget-input" min="10" max="2000" step="5" value="${defaultBudget}">
+        </div>
+
+        <div class="preset-container">
+          <button type="button" class="preset-btn" data-ratio="0.5">Tipid Mode (50% — ₱${Math.round(originalCost * 0.5)})</button>
+          <button type="button" class="preset-btn" data-ratio="0.75">Sakto Lang (75% — ₱${Math.round(originalCost * 0.75)})</button>
+          <button type="button" class="preset-btn" data-ratio="1.0">Full Recipe (100% — ₱${originalCost})</button>
+        </div>
+      </div>
+
+      <button id="start-budget-challenge-btn" class="cook-button enabled">Start Budget Challenge →</button>
+    </div>
+  `;
+
+//  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+}
 function getBackButtonsContainer() {
   let container = dishListContainer.querySelector('.back-buttons-container');
   if (!container) {
