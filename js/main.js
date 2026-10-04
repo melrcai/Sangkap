@@ -699,7 +699,8 @@ function displayDishDetails(dish) {
 //  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 function renderBudgetSetup(dish) {
   const originalCost = getDishCost(dish);
-  const defaultBudget = Math.max(20, Math.round(originalCost * 0.75));
+  const defaultBudget = Math.max(10, Math.round(originalCost * 0.75)); // set default budget to 75% of original cost, 
+  // but not less than 10 pesos 
 
   dishListContainer.innerHTML = `
     <div class="budget-setup-card">
@@ -733,6 +734,14 @@ function renderBudgetSetup(dish) {
     </div>
   `;
 
+//  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  const budgetInput = document.getElementById('budget-input');
+    dishListContainer.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ratio = parseFloat(btn.dataset.ratio);
+        budgetInput.value = Math.max(5, Math.round(originalCost * ratio));
+      });
+    });
 //  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 }
 function getBackButtonsContainer() {
