@@ -473,7 +473,6 @@ main {
   color: #2b1e00;
 }
 
-/* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!*/
 .budget-setup-card/*,
 .budget-game-card,
 .budget-result-card */ {
@@ -593,6 +592,42 @@ main {
   border-color: var(--primary-color);
   color: var(--primary-color);
 }
+/* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!*/
+.cook-button {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: inherit;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 180ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cook-button.enabled {
+  background-color: var(--accent-color);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 118, 59, 0.3);
+}
+
+.cook-button.enabled:hover {
+  background-color: #1e5e2f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 118, 59, 0.4);
+}
+
+.cook-button.disabled {
+  background-color: #d1d5db;
+  color: #6b7280;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
 
 /* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!*/
 /* Sticky Budget Status Bar */
