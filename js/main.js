@@ -734,7 +734,6 @@ function renderBudgetSetup(dish) {
     </div>
   `;
 
-//  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   const budgetInput = document.getElementById('budget-input');
     dishListContainer.querySelectorAll('.preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -743,7 +742,19 @@ function renderBudgetSetup(dish) {
       });
     });
 //  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+  const startChallengeBtn = document.getElementById('start-budget-challenge-btn');
+    startChallengeBtn.addEventListener('click', () => {
+      const userBudget = parseFloat(budgetInput.value);
+      if (Number.isNaN(userBudget) || userBudget < 10) {
+        alert("Please enter a valid budget of at least ₱10.");
+        return
+      }
+    });
+//  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 }
+
+
 function getBackButtonsContainer() {
   let container = dishListContainer.querySelector('.back-buttons-container');
   if (!container) {
