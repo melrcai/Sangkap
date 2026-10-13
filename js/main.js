@@ -63,7 +63,7 @@ const dishes = [
         name: "Black peppercorns",
         cost: 5,
         amount: "1 tsp",
-        required: false,
+        required: true,
         substitutes: [
           { name: "Ground Black Pepper (Sachet)", cost: 3, amount: "1 packet" }
         ]
@@ -696,7 +696,7 @@ function displayDishDetails(dish) {
   backToCart();
   backToDishList();
 };
-//  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
 function renderBudgetSetup(dish) {
   const originalCost = getDishCost(dish);
   const defaultBudget = Math.max(10, Math.round(originalCost * 0.75)); // set default budget to 75% of original cost, 
@@ -746,14 +746,58 @@ function renderBudgetSetup(dish) {
   const startChallengeBtn = document.getElementById('start-budget-challenge-btn');
     startChallengeBtn.addEventListener('click', () => {
       const userBudget = parseFloat(budgetInput.value);
-      if (Number.isNaN(userBudget) || userBudget < 10) {
-        alert("Please enter a valid budget of at least ₱10.");
+      if (Number.isNaN(userBudget) || userBudget < 5) {
+        alert("Please enter a valid budget of at least ₱5.");
+        return
+      } else if (userBudget > 2000) {
+        alert("Please enter a budget of no more than ₱2000.");
         return
       }
+
+      if (userBudget <= originalCost) {
+        renderBudgetGame(dish, userBudget);
+      } else {
+        alert(`Your budget of ₱${userBudget.toFixed(2)} exceeds the original recipe cost of ₱${originalCost.toFixed(2)}. Please enter a budget less than or equal to the original cost.`);
+      }
     });
-//  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 }
 
+function renderBudgetGame(dish, userBudget) {
+  dishListContainer.innerHTML = `
+    <div class="budget-game-header">
+      <h2>Budget Challenge: ${dish.name}</h2>
+      <p>Your Budget: <strong>₱${userBudget.toFixed(2)}</strong></p>
+      <p>Original Recipe Cost: <strong>₱${getDishCost(dish).toFixed(2)}</strong></p>
+      <p>Number of Ingredients: ${dish.ingredientsCount}</p>
+    </div>
+
+    <div class="budget-game-container">
+      <div class="ingredients-list-container">
+        <h3>Ingredients:</h3>
+        <ul>
+          ${dish.ingredients.map(ingredient => `
+            <li>
+              <select>
+                <option value="${ingredient.name}">
+                  ${ingredient.name} - ${ingredient.amount} (₱${ingredient.cost.toFixed(2)})
+                </option>
+
+                ${ingredient.substitutes.map(sub => `
+                  <option value="${sub.name}">
+                    ${sub.name} - ₱${sub.cost.toFixed(2)}
+                  </option>
+                `).join('')}
+              </select>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    </div>
+    `;
+  backToCart()
+}
+
+//  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 function getBackButtonsContainer() {
   let container = dishListContainer.querySelector('.back-buttons-container');
