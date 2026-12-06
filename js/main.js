@@ -492,38 +492,48 @@ function renderDishes(dish, showAddButton = true) {
     `;
 }
 
-const dishList = dishes.map((dish) => {
-  return renderDishes(dish);
-});
-  dishListContainer.innerHTML = dishList.join('');
+function pushViewState(state, addToHistory = true) {
+  if (!addToHistory) return;
+  const current = history.state;
+  if (current && JSON.stringify(current) === JSON.stringify(state)) return;
+  history.pushState(state, "");
+}
 
-function filterDishes(category) {
-  //console.log("‼️filterDishes function was called with category:", category);
+function renderHome(addToHistory = true) {
+  isCartVisible = false;
+  dishListContainer.innerHTML = dishes.map(dish => renderDishes(dish)).join('');
+  pushViewState({ view: "home" }, addToHistory);
+}
+
+history.replaceState({ view: "home" }, "");
+renderHome(false);
+
+function filterDishes(category, addToHistory = true) {
   isCartVisible = false;
   const categoryDish = dishes.filter(currentDish => currentDish.category === category);
-  //console.table(categoryDish);
-  
+
   dishListContainer.innerHTML = categoryDish.map((dish) => {
     return renderDishes(dish);
   }).join('');
+  pushViewState({ view: "category", category }, addToHistory);
 }
 
-
-function filterSubDishes(subCategory) {
+function filterSubDishes(subCategory, addToHistory = true) {
   isCartVisible = false;
   const categoryDish = dishes.filter(currentDish => currentDish.subCategory === subCategory);
   if (categoryDish.length === 0) {
     dishListContainer.innerHTML = `<p>No dishes found for sub-category: ${subCategory}</p>`;
+    pushViewState({ view: "subCategory", subCategory }, addToHistory);
     return;
   }
   dishListContainer.innerHTML = categoryDish.map((dish) => {
-  return renderDishes(dish);
+    return renderDishes(dish);
   }).join('');
+  pushViewState({ view: "subCategory", subCategory }, addToHistory);
 }
 
 homeToggle.addEventListener("click", () => {
-  isCartVisible = false;
-  dishListContainer.innerHTML = dishList.join('');
+  renderHome();
 });
 
 // ! 1. Main Category Listener - Almusal
@@ -625,18 +635,46 @@ dishListContainer.addEventListener("click", (event) => {
   }
 });
 
-// Cart
-cartToggle.addEventListener("click", () => {
+function renderCart(addToHistory = true) {
   isCartVisible = true;
   if (cart.length === 0) {
     dishListContainer.innerHTML = `<p>Your cart is empty.</p>`;
-    return;
   } else {
-  const addedDishList = cart.map((item) => {
-    return renderDishes(item, false);
-  });
-  dishListContainer.innerHTML = addedDishList.join('');
+    const addedDishList = cart.map((item) => {
+      return renderDishes(item, false);
+    });
+    dishListContainer.innerHTML = addedDishList.join('');
   }
+  pushViewState({ view: "cart" }, addToHistory);
+}
+
+function renderDishOptions(selectedDish, addToHistory = true) {
+  isCartVisible = true;
+  dishListContainer.innerHTML = `
+    <div class="dish-option">
+      <button class="option-button" id="view-ingredients">View Ingredients</button>
+      <button class="option-button" id="play-game">Budget Your Ingredients (Game)</button>
+    </div>
+  `;
+
+  const viewIngredientsButton = document.getElementById('view-ingredients');
+  const playGameButton = document.getElementById('play-game');
+
+  viewIngredientsButton.addEventListener('click', () => {
+    displayDishDetails(selectedDish);
+  });
+
+  playGameButton.addEventListener('click', () => {
+    renderBudgetSetup(selectedDish);
+  });
+
+  backToCart();
+  pushViewState({ view: "options", dishId: selectedDish.id }, addToHistory);
+}
+
+// Cart
+cartToggle.addEventListener("click", () => {
+  renderCart();
 });
 
 // Options. Either to show the full ingredients or play the game 
@@ -652,29 +690,12 @@ dishListContainer.addEventListener("click", (event) => {
 
   const selectedDish = dishes.find(dish => dish.id === dishElement.id);
   if (selectedDish) {
-    dishListContainer.innerHTML = `
-      <div class="dish-option">
-        <button class="option-button" id="view-ingredients">View Ingredients</button>
-        <button class="option-button" id="play-game">Budget Your Ingredients (Game)</button>
-      </div>
-    `;
-
-    const viewIngredientsButton = document.getElementById('view-ingredients');
-    const playGameButton = document.getElementById('play-game');
-
-    viewIngredientsButton.addEventListener('click', () => {
-      displayDishDetails(selectedDish);
-    });
-
-    playGameButton.addEventListener('click', () => {
-      renderBudgetSetup(selectedDish);
-    });
-
-    backToCart();
+    renderDishOptions(selectedDish);
   }
 });
 
-function displayDishDetails(dish) {
+function displayDishDetails(dish, addToHistory = true) {
+  isCartVisible = false;
   dishListContainer.innerHTML = `
     <div class="dish-details">
       <h2>${dish.name}</h2>
@@ -695,9 +716,11 @@ function displayDishDetails(dish) {
 
   backToCart();
   backToDishList();
+  pushViewState({ view: "details", dishId: dish.id }, addToHistory);
 };
 
-function renderBudgetSetup(dish) {
+function renderBudgetSetup(dish, addToHistory = true) {
+  isCartVisible = false;
   const originalCost = getDishCost(dish);
   const defaultBudget = Math.max(10, Math.round(originalCost * 0.75)); // set default budget to 75% of original cost, 
   // but not less than 10 pesos 
@@ -735,69 +758,454 @@ function renderBudgetSetup(dish) {
   `;
 
   const budgetInput = document.getElementById('budget-input');
-    dishListContainer.querySelectorAll('.preset-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const ratio = parseFloat(btn.dataset.ratio);
-        budgetInput.value = Math.max(5, Math.round(originalCost * ratio));
-      });
+  dishListContainer.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ratio = parseFloat(btn.dataset.ratio);
+      budgetInput.value = Math.max(5, Math.round(originalCost * ratio));
     });
-//  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  });
 
   const startChallengeBtn = document.getElementById('start-budget-challenge-btn');
-    startChallengeBtn.addEventListener('click', () => {
-      const userBudget = parseFloat(budgetInput.value);
-      if (Number.isNaN(userBudget) || userBudget < 5) {
-        alert("Please enter a valid budget of at least ₱5.");
-        return
-      } else if (userBudget > 2000) {
-        alert("Please enter a budget of no more than ₱2000.");
-        return
-      }
+  startChallengeBtn.addEventListener('click', () => {
+    const userBudget = parseFloat(budgetInput.value);
+    if (Number.isNaN(userBudget) || userBudget < 5) {
+      alert("Please enter a valid budget of at least ₱5.");
+      return;
+    } else if (userBudget > 2000) {
+      alert("Please enter a budget of no more than ₱2000.");
+      return;
+    }
 
-      if (userBudget <= originalCost) {
-        renderBudgetGame(dish, userBudget);
-      } else {
-        alert(`Your budget of ₱${userBudget.toFixed(2)} exceeds the original recipe cost of ₱${originalCost.toFixed(2)}. Please enter a budget less than or equal to the original cost.`);
+    if (userBudget <= originalCost) {
+      renderBudgetGame(dish, userBudget);
+    } else {
+      alert(`Your budget of ₱${userBudget.toFixed(2)} exceeds the original recipe cost of ₱${originalCost.toFixed(2)}. Please enter a budget less than or equal to the original cost.`);
+    }
+  });
+
+  backToCart();
+  pushViewState({ view: "budgetSetup", dishId: dish.id }, addToHistory);
+}
+
+function renderBudgetGame(dish, userBudget, addToHistory = true) {
+  isCartVisible = false;
+  const originalCost = getDishCost(dish);
+
+  // Track the player's current choices in memory
+  const selections = dish.ingredients.map(ingredient => {
+    const options = [
+      {
+        name: ingredient.name,
+        cost: ingredient.cost,
+        amount: ingredient.amount,
+        isOriginal: true
+      },
+      ...ingredient.substitutes.map(sub => ({
+        name: sub.name,
+        cost: sub.cost,
+        amount: sub.amount,
+        isOriginal: false
+      }))
+    ];
+
+    return {
+      id: ingredient.id,
+      originalName: ingredient.name,
+      originalCost: ingredient.cost,
+      required: ingredient.required !== false,
+      selected: true,
+      selectedIndex: 0,
+      options
+    };
+  });
+
+  // Lowest possible cost if every required ingredient uses its cheapest option and optionals are skipped
+  const minPossibleCost = selections.reduce((sum, item) => {
+    if (!item.required) return sum;
+    const cheapest = Math.min(...item.options.map(opt => opt.cost));
+    return sum + cheapest;
+  }, 0);
+
+  let hintsLeft = 2;
+  let activeHintIndex = null;
+  let hintMessage = "";
+
+  function getTotalSpent() {
+    return selections.reduce((total, item) => {
+      if (!item.selected) return total;
+      return total + item.options[item.selectedIndex].cost;
+    }, 0);
+  }
+
+  function findBestTipidHint() {
+    let bestIndex = -1;
+    let maxSavings = 0;
+    let suggestionText = "";
+
+    selections.forEach((item, idx) => {
+      if (!item.selected) return;
+      const currentOption = item.options[item.selectedIndex];
+
+      item.options.forEach(opt => {
+        const savings = currentOption.cost - opt.cost;
+        if (savings > maxSavings) {
+          maxSavings = savings;
+          bestIndex = idx;
+          suggestionText = `Swap ${currentOption.name} (₱${currentOption.cost.toFixed(2)}) → ${opt.name} (₱${opt.cost.toFixed(2)}) to save ₱${savings.toFixed(2)}!`;
+        }
+      });
+
+      if (!item.required && currentOption.cost > maxSavings) {
+        maxSavings = currentOption.cost;
+        bestIndex = idx;
+        suggestionText = `Uncheck optional "${currentOption.name}" to save ₱${currentOption.cost.toFixed(2)}!`;
       }
     });
-}
 
-function renderBudgetGame(dish, userBudget) {
-  dishListContainer.innerHTML = `
-    <div class="budget-game-header">
-      <h2>Budget Challenge: ${dish.name}</h2>
-      <p>Your Budget: <strong>₱${userBudget.toFixed(2)}</strong></p>
-      <p>Original Recipe Cost: <strong>₱${getDishCost(dish).toFixed(2)}</strong></p>
-      <p>Number of Ingredients: ${dish.ingredientsCount}</p>
-    </div>
+    return { bestIndex, suggestionText };
+  }
 
-    <div class="budget-game-container">
-      <div class="ingredients-list-container">
-        <h3>Ingredients:</h3>
-        <ul>
-          ${dish.ingredients.map(ingredient => `
-            <li>
-              <select>
-                <option value="${ingredient.name}">
-                  ${ingredient.name} - ${ingredient.amount} (₱${ingredient.cost.toFixed(2)})
-                </option>
+  function updateGameView() {
+    const totalSpent = getTotalSpent();
+    const remaining = userBudget - totalSpent;
+    const isOverBudget = remaining < 0;
+    const budgetImpossible = userBudget < minPossibleCost;
 
-                ${ingredient.substitutes.map(sub => `
-                  <option value="${sub.name}">
-                    ${sub.name} - ₱${sub.cost.toFixed(2)}
-                  </option>
-                `).join('')}
-              </select>
-            </li>
-          `).join('')}
-        </ul>
+    const usedPercent = userBudget > 0 ? Math.min(100, Math.round((totalSpent / userBudget) * 100)) : 100;
+    const progressClass = isOverBudget ? "over" : usedPercent >= 85 ? "warning" : "under";
+
+    dishListContainer.innerHTML = `
+      <div class="budget-game-card">
+        <h2>Budget Challenge: ${dish.name}</h2>
+        <p class="budget-subtitle">Swap to cheaper substitutes or uncheck optional ingredients to fit your budget!</p>
+
+        <div class="dish-preview">
+          <img src="assets/${dish.image}" alt="${dish.name}">
+          <div>
+            <h3>${dish.name}</h3>
+            <p>Original Cost: <strong>₱${originalCost.toFixed(2)}</strong></p>
+            <small style="color: var(--muted-color);">Minimum possible cost: ₱${minPossibleCost.toFixed(2)}</small>
+          </div>
+        </div>
+
+        <div class="budget-status-bar">
+          <div class="budget-metrics-grid">
+            <div class="budget-metric-box">
+              <div class="budget-metric-label">Your Budget</div>
+              <div class="budget-metric-value">₱${userBudget.toFixed(2)}</div>
+            </div>
+            <div class="budget-metric-box">
+              <div class="budget-metric-label">Current Total</div>
+              <div class="budget-metric-value ${isOverBudget ? "negative" : "positive"}">₱${totalSpent.toFixed(2)}</div>
+            </div>
+            <div class="budget-metric-box">
+              <div class="budget-metric-label">${isOverBudget ? "Over By" : "Remaining"}</div>
+              <div class="budget-metric-value ${isOverBudget ? "negative" : "positive"}">
+                ${isOverBudget ? `-₱${Math.abs(remaining).toFixed(2)}` : `₱${remaining.toFixed(2)}`}
+              </div>
+            </div>
+          </div>
+
+          <div class="budget-progress-track">
+            <div class="budget-progress-fill ${progressClass}" style="width: ${usedPercent}%"></div>
+          </div>
+
+          ${budgetImpossible ? `
+            <div class="budget-alert-banner danger">
+              <span>Even with the cheapest swaps (₱${minPossibleCost.toFixed(2)}), ₱${userBudget.toFixed(2)} isn't enough for all required ingredients. Try raising your budget!</span>
+            </div>
+          ` : isOverBudget ? `
+            <div class="budget-alert-banner danger">
+              <span>Over budget by ₱${Math.abs(remaining).toFixed(2)}. Swap expensive items or skip optional ingredients!</span>
+            </div>
+          ` : `
+            <div class="budget-alert-banner ok">
+              <span>Pasok sa budget! You have ₱${remaining.toFixed(2)} to spare — ready to cook!</span>
+            </div>
+          `}
+        </div>
+
+        ${hintMessage ? `
+          <div class="budget-alert-banner hint">
+            <span><strong>Tipid Hint:</strong> ${hintMessage}</span>
+          </div>
+        ` : ""}
+
+        <div class="ingredient-game-list">
+          ${selections.map((item, index) => {
+            const currentChoice = item.options[item.selectedIndex];
+            const activeCost = item.selected ? currentChoice.cost : 0;
+            const itemSavings = item.originalCost - activeCost;
+            const isHinted = activeHintIndex === index;
+
+            return `
+              <div class="ingredient-game-card ${!item.selected ? "omitted" : ""} ${isHinted ? "hint-highlight" : ""}">
+                <div class="ingredient-game-card-header">
+                  <label class="ingredient-checkbox-label">
+                    <input
+                      type="checkbox"
+                      class="ingredient-toggle"
+                      data-index="${index}"
+                      ${item.selected ? "checked" : ""}
+                      ${item.required ? "disabled" : ""}
+                    >
+                    <span>${item.originalName}</span>
+                  </label>
+                  <span class="ingredient-badge ${item.required ? "required" : "optional"}">
+                    ${item.required ? "Required" : "Optional"}
+                  </span>
+                </div>
+
+                ${item.options.length > 1 ? `
+                  <div class="ingredient-substitute-control">
+                    <label for="sub-select-${index}">Choose option / substitute:</label>
+                    <select id="sub-select-${index}" class="substitute-select" data-index="${index}" ${!item.selected ? "disabled" : ""}>
+                      ${item.options.map((opt, optIdx) => {
+                        const diff = item.originalCost - opt.cost;
+                        const labelTag = opt.isOriginal
+                          ? "Original"
+                          : diff > 0
+                            ? `Save ₱${diff.toFixed(2)}`
+                            : "Substitute";
+                        return `
+                          <option value="${optIdx}" ${optIdx === item.selectedIndex ? "selected" : ""}>
+                            ${opt.name} (${opt.amount}) — ₱${opt.cost.toFixed(2)} [${labelTag}]
+                          </option>
+                        `;
+                      }).join("")}
+                    </select>
+                  </div>
+                ` : `
+                  <div class="fixed-ingredient-note">
+                    ${currentChoice.amount} — Fixed ingredient (no substitute available)
+                  </div>
+                `}
+
+                <div class="ingredient-cost-summary">
+                  <span class="active-cost">
+                    ${item.selected ? `Selected: ₱${activeCost.toFixed(2)}` : "Omitted (₱0.00)"}
+                  </span>
+                  ${itemSavings > 0 ? `<span class="savings-pill">Saved ₱${itemSavings.toFixed(2)}</span>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="game-action-buttons">
+          <div class="game-secondary-actions">
+            <button type="button" id="tipid-hint-btn" class="hint-button" ${hintsLeft === 0 || !isOverBudget ? "disabled" : ""}>
+              Tipid Hint (${hintsLeft} left)
+            </button>
+            <button type="button" id="change-budget-btn" class="change-budget-btn">
+              Change Budget
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="cook-dish-btn"
+            class="cook-button ${isOverBudget ? "disabled" : "enabled"}"
+            ${isOverBudget ? "disabled" : ""}
+          >
+            ${isOverBudget ? "Over Budget — Adjust Ingredients First" : "Cook Dish Now!"}
+          </button>
+        </div>
       </div>
-    </div>
     `;
-  backToCart()
+
+    // Toggle optional ingredients
+    dishListContainer.querySelectorAll('.ingredient-toggle').forEach(checkbox => {
+      checkbox.addEventListener('change', (e) => {
+        const idx = parseInt(e.target.dataset.index, 10);
+        selections[idx].selected = e.target.checked;
+        activeHintIndex = null;
+        hintMessage = "";
+        updateGameView();
+      });
+    });
+
+    // Switch between original and substitutes
+    dishListContainer.querySelectorAll('.substitute-select').forEach(select => {
+      select.addEventListener('change', (e) => {
+        const idx = parseInt(e.target.dataset.index, 10);
+        selections[idx].selectedIndex = parseInt(e.target.value, 10);
+        activeHintIndex = null;
+        hintMessage = "";
+        updateGameView();
+      });
+    });
+
+    // Tipid Hint button
+    const hintBtn = document.getElementById('tipid-hint-btn');
+    if (hintBtn) {
+      hintBtn.addEventListener('click', () => {
+        if (hintsLeft <= 0) return;
+        const { bestIndex, suggestionText } = findBestTipidHint();
+        if (bestIndex !== -1) {
+          hintsLeft -= 1;
+          activeHintIndex = bestIndex;
+          hintMessage = suggestionText;
+        } else {
+          hintMessage = "You're already at the cheapest possible combination for this recipe!";
+        }
+        updateGameView();
+      });
+    }
+
+    // Change Budget button
+    const changeBudgetBtn = document.getElementById('change-budget-btn');
+    if (changeBudgetBtn) {
+      changeBudgetBtn.addEventListener('click', () => {
+        renderBudgetSetup(dish);
+      });
+    }
+
+    // Cook Dish button (Win state)
+    const cookBtn = document.getElementById('cook-dish-btn');
+    if (cookBtn) {
+      cookBtn.addEventListener('click', () => {
+        if (getTotalSpent() <= userBudget) {
+          renderBudgetResult(dish, userBudget, selections, getTotalSpent());
+        }
+      });
+    }
+
+    backToCart();
+  }
+
+  updateGameView();
+  pushViewState({ view: "budgetGame", dishId: dish.id, userBudget }, addToHistory);
 }
 
-//  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+function renderBudgetResult(dish, userBudget, selections, totalSpent, addToHistory = true) {
+  isCartVisible = false;
+  const originalCost = getDishCost(dish);
+  const totalSaved = Math.max(0, originalCost - totalSpent);
+  const remaining = Math.max(0, userBudget - totalSpent);
+
+  const swappedCount = selections.filter(item => item.selected && item.selectedIndex > 0).length;
+  const omittedCount = selections.filter(item => !item.selected).length;
+
+  let rankTitle = "Sakto Budget Planner";
+  if (totalSpent <= originalCost * 0.55) {
+    rankTitle = "Petsa de Peligro Legend!";
+  } else if (swappedCount > 0 || omittedCount > 0) {
+    rankTitle = "Certified Diskarte Chef!";
+  }
+
+  dishListContainer.innerHTML = `
+    <div class="budget-result-card">
+      <h2>${dish.name} is Cooked!</h2>
+      <p class="budget-subtitle">You completed the meal strictly within your ₱${userBudget.toFixed(2)} budget.</p>
+
+      <div class="result-header-badge">
+        <img class="result-dish-image" src="assets/${dish.image}" alt="${dish.name}">
+        <span class="result-badge-pill">${rankTitle}</span>
+      </div>
+
+      <div class="result-stats-grid">
+        <div class="result-stat-box">
+          <div class="result-stat-label">Target Budget</div>
+          <div class="result-stat-value">₱${userBudget.toFixed(2)}</div>
+        </div>
+        <div class="result-stat-box">
+          <div class="result-stat-label">Final Spent</div>
+          <div class="result-stat-value">₱${totalSpent.toFixed(2)}</div>
+        </div>
+        <div class="result-stat-box">
+          <div class="result-stat-label">Saved vs Original</div>
+          <div class="result-stat-value">₱${totalSaved.toFixed(2)}</div>
+        </div>
+        <div class="result-stat-box">
+          <div class="result-stat-label">Money Left</div>
+          <div class="result-stat-value">₱${remaining.toFixed(2)}</div>
+        </div>
+      </div>
+
+      <h3>Palengke Receipt (${swappedCount} swapped, ${omittedCount} skipped)</h3>
+      <ul class="swapped-list">
+        ${selections.map(item => {
+          if (!item.selected) {
+            return `
+              <li class="swapped-item">
+                <span>${item.originalName} <em>(Skipped optional)</em></span>
+                <strong>₱0.00</strong>
+              </li>
+            `;
+          }
+          const choice = item.options[item.selectedIndex];
+          return `
+            <li class="swapped-item">
+              <span>
+                ${choice.name} (${choice.amount})
+                ${!choice.isOriginal ? `<small style="color: var(--muted-color);"> — replaced ${item.originalName}</small>` : ""}
+              </span>
+              <strong>₱${choice.cost.toFixed(2)}</strong>
+            </li>
+          `;
+        }).join("")}
+      </ul>
+
+      <button type="button" id="play-again-btn" class="cook-button enabled">
+        Play Again (Try a Harder Budget)
+      </button>
+    </div>
+  `;
+
+  document.getElementById('play-again-btn').addEventListener('click', () => {
+    renderBudgetSetup(dish);
+  });
+
+  backToCart();
+  backToDishList();
+  pushViewState({ view: "budgetResult", dishId: dish.id, userBudget, selections, totalSpent }, addToHistory);
+}
+
+// Handle browser Back / Forward buttons inside the app
+window.addEventListener("popstate", (event) => {
+  const state = event.state || { view: "home" };
+  const dish = state.dishId ? dishes.find(d => d.id === state.dishId) : null;
+
+  switch (state.view) {
+    case "category":
+      filterDishes(state.category, false);
+      break;
+    case "subCategory":
+      filterSubDishes(state.subCategory, false);
+      break;
+    case "cart":
+      renderCart(false);
+      break;
+    case "options":
+      if (dish) renderDishOptions(dish, false);
+      else renderCart(false);
+      break;
+    case "details":
+      if (dish) displayDishDetails(dish, false);
+      else renderHome(false);
+      break;
+    case "budgetSetup":
+      if (dish) renderBudgetSetup(dish, false);
+      else renderHome(false);
+      break;
+    case "budgetGame":
+      if (dish) renderBudgetGame(dish, state.userBudget, false);
+      else renderHome(false);
+      break;
+    case "budgetResult":
+      if (dish && state.selections) {
+        renderBudgetResult(dish, state.userBudget, state.selections, state.totalSpent, false);
+      } else {
+        renderHome(false);
+      }
+      break;
+    case "home":
+    default:
+      renderHome(false);
+      break;
+  }
+});
 
 function getBackButtonsContainer() {
   let container = dishListContainer.querySelector('.back-buttons-container');
@@ -814,8 +1222,7 @@ function backToDishList() {
   backButton.textContent = '← Back to Dish List';
   backButton.classList.add('back-button', 'secondary');
   backButton.addEventListener('click', () => {
-    isCartVisible = false;
-    dishListContainer.innerHTML = dishList.join('');
+    renderHome();
   });
   getBackButtonsContainer().appendChild(backButton);
 };
@@ -826,9 +1233,7 @@ function backToCart() {
   backButton.classList.add('back-button');
 
   backButton.addEventListener('click', () => {
-    isCartVisible = true;
-    const addedDishList = cart.map(item => renderDishes(item, false));
-    dishListContainer.innerHTML = addedDishList.join('');
+    renderCart();
   });
 
   getBackButtonsContainer().appendChild(backButton);
